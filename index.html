@@ -83,7 +83,7 @@ var routeLyr=new ol.layer.Vector({source:routeSrc,style:new ol.style.Style({stro
 function narrow(){return window.matchMedia('(max-width: 900px)').matches}
 var placeLyr=new ol.layer.Vector({source:placeSrc,declutter:true,style:function(f){
  var n=f.get('name')||'';
- var r=narrow()?7:10;
+ var r=narrow()?6:9;
  return new ol.style.Style({image:new ol.style.Circle({radius:r,fill:new ol.style.Fill({color:'#b5341b'}),stroke:new ol.style.Stroke({color:'#fff',width:2})}),
   text:new ol.style.Text({text:n,offsetY:r+10,font:'bold '+(narrow()?16:24)+'px \'Noto Sans KR\',sans-serif',fill:new ol.style.Fill({color:'#172033'}),stroke:new ol.style.Stroke({color:'#fff',width:5})})});}});
 window.matchMedia('(max-width: 900px)').addEventListener('change',function(){placeLyr.changed()});
