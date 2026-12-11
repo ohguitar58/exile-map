@@ -78,7 +78,7 @@ var fmt=new ol.format.GeoJSON();
 var opt={dataProjection:'EPSG:4326',featureProjection:'EPSG:3857'};
 var routeSrc=new ol.source.Vector(),placeSrc=new ol.source.Vector();
 var fitPending=2;
-function fitPad(){var w=window.innerWidth;if(w<=650)return [128,20,60,60];if(w<=900)return [150,30,60,60];return [110,60,70,90]}
+function fitPad(){var w=window.innerWidth;if(w<=650)return [128,95,60,95];if(w<=900)return [150,95,60,95];return [110,60,70,90]}
 function fitAll(){
  var e=ol.extent.createEmpty();
  if(routeSrc.getFeatures().length)ol.extent.extend(e,routeSrc.getExtent());
