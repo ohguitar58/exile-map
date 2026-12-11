@@ -91,7 +91,7 @@ fetch("exile-route.geojson").then(function(r){return r.json()}).then(function(j)
 fetch('exile-places.geojson').then(function(r){return r.json()}).then(function(j){placeSrc.addFeatures(fmt.readFeatures(j,opt));fitDone()});
 var routeLyr=new ol.layer.Vector({source:routeSrc,style:new ol.style.Style({stroke:new ol.style.Stroke({color:'#b5341b',width:4,lineDash:[12,9]})})});
 function narrow(){return window.matchMedia('(max-width: 900px)').matches}
-var placeLyr=new ol.layer.Vector({source:placeSrc,declutter:true,style:function(f){
+var placeLyr=new ol.layer.Vector({source:placeSrc,style:function(f){
  var n=f.get('name')||'';
  var r=narrow()?6:9;
  return new ol.style.Style({image:new ol.style.Circle({radius:r,fill:new ol.style.Fill({color:'#b5341b'}),stroke:new ol.style.Stroke({color:'#fff',width:2})}),
