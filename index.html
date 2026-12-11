@@ -23,12 +23,12 @@ html,body{height:100%;margin:0;font-family:'Noto Sans KR','Noto Sans',-apple-sys
 #legend .sw-r{width:30px;height:4px;background:repeating-linear-gradient(90deg,#b5341b 0 10px,rgba(0,0,0,0) 10px 18px);flex:none}
 #legend .sw-p{width:16px;height:16px;border-radius:50%;background:#b5341b;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);flex:none;box-sizing:border-box}
 #popup{position:absolute;background:#fff;border:1px solid #888;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.4);width:min(480px,calc(100vw - 36px));box-sizing:border-box;display:none}
-#popup-content{font-size:21px;line-height:1.35;max-height:62vh;overflow-y:auto;padding:12px 46px 12px 14px}
+#popup-content{font-size:21px;line-height:1.35;max-height:62vh;overflow-y:auto;overflow-x:hidden;padding:12px 46px 12px 14px}
 #popup-content .pp-ko{font-size:24px;font-weight:bold}
 #popup-content .pp-en{font-size:20px;color:#444;margin-bottom:4px}
 #popup-content ul.desc{list-style-type:disc;padding-left:1.2em;margin:4px 0}
 #popup-content ul.desc li{margin-bottom:.3em}
-#popup-content .pp-ref{font-size:19px;color:#555;margin-top:6px;border-top:1px solid #ccc;padding-top:6px}
+#popup-content .pp-ref{font-size:19px;color:#555;margin-top:6px;border-top:1px solid #ccc;padding-top:6px;overflow-wrap:anywhere;word-break:break-word}
 #popup-content .pp-cap{font-size:17px;color:#666;margin-bottom:4px;text-align:center}
 #popup-content img.pp-img{display:block;width:auto;max-width:100% !important;height:auto;max-height:56vh !important;border-radius:6px;margin:6px auto 2px;cursor:zoom-in}
 #popup-content a.pp-gmap{color:#1a5fb4}
@@ -77,8 +77,18 @@ fetch('https://www.arcgis.com/sharing/rest/content/items/1c365daf37a744fbad748b6
 var fmt=new ol.format.GeoJSON();
 var opt={dataProjection:'EPSG:4326',featureProjection:'EPSG:3857'};
 var routeSrc=new ol.source.Vector(),placeSrc=new ol.source.Vector();
-fetch("exile-route.geojson").then(function(r){return r.json()}).then(function(j){routeSrc.addFeatures(fmt.readFeatures(j,opt))});
-fetch('exile-places.geojson').then(function(r){return r.json()}).then(function(j){placeSrc.addFeatures(fmt.readFeatures(j,opt))});
+var fitPending=2;
+function fitPad(){var w=window.innerWidth;if(w<=650)return [128,20,60,60];if(w<=900)return [150,30,60,60];return [110,60,70,90]}
+function fitAll(){
+ var e=ol.extent.createEmpty();
+ if(routeSrc.getFeatures().length)ol.extent.extend(e,routeSrc.getExtent());
+ if(placeSrc.getFeatures().length)ol.extent.extend(e,placeSrc.getExtent());
+ if(ol.extent.isEmpty(e))return;
+ map.getView().fit(e,{padding:fitPad(),size:map.getSize()});
+}
+function fitDone(){if(--fitPending===0)fitAll()}
+fetch("exile-route.geojson").then(function(r){return r.json()}).then(function(j){routeSrc.addFeatures(fmt.readFeatures(j,opt));fitDone()});
+fetch('exile-places.geojson').then(function(r){return r.json()}).then(function(j){placeSrc.addFeatures(fmt.readFeatures(j,opt));fitDone()});
 var routeLyr=new ol.layer.Vector({source:routeSrc,style:new ol.style.Style({stroke:new ol.style.Stroke({color:'#b5341b',width:4,lineDash:[12,9]})})});
 function narrow(){return window.matchMedia('(max-width: 900px)').matches}
 var placeLyr=new ol.layer.Vector({source:placeSrc,declutter:true,style:function(f){
@@ -88,7 +98,6 @@ var placeLyr=new ol.layer.Vector({source:placeSrc,declutter:true,style:function(
   text:new ol.style.Text({text:n,offsetY:r+10,font:'bold '+(narrow()?16:24)+'px \'Noto Sans KR\',sans-serif',fill:new ol.style.Fill({color:'#172033'}),stroke:new ol.style.Stroke({color:'#fff',width:5})})});}});
 window.matchMedia('(max-width: 900px)').addEventListener('change',function(){placeLyr.changed()});
 var map=new ol.Map({target:'map',layers:[osm,charted,routeLyr,placeLyr],view:new ol.View({center:ol.proj.fromLonLat([39,33.5]),zoom:5})});
-map.getView().fit(ol.proj.transformExtent([34,30.5,45.5,36],'EPSG:4326','EPSG:3857'),{padding:[60,40,40,40]});
 var pop=document.getElementById('popup'),pc=document.getElementById('popup-content');
 var ov=new ol.Overlay({element:pop,positioning:'bottom-center',offset:[0,-14],autoPan:{animation:{duration:250},margin:24}});
 map.addOverlay(ov);
