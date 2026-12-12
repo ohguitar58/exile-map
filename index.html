@@ -33,6 +33,9 @@ html,body{height:100%;margin:0;font-family:'Noto Sans KR','Noto Sans',-apple-sys
 #popup-content img.pp-img{display:block;width:auto;max-width:100% !important;height:auto;max-height:56vh !important;border-radius:6px;margin:6px auto 2px;cursor:zoom-in}
 #popup-content a.pp-gmap{color:#1a5fb4}
 #popup-content a.pp-fullscreen{display:inline-block;margin-top:6px;padding:8px 14px;font-size:17px;color:#fff;background:#28468c;border:1px solid #28468c;border-radius:6px;text-decoration:none}
+#popup-content .pp-map-options{display:flex;align-items:center;gap:8px}
+#popup-content .pp-map-options > span{flex:1;min-width:0}
+#popup-content .pp-map-options .pp-fullscreen{flex:0 0 auto;margin:0;text-align:center;min-height:44px;box-sizing:border-box;display:inline-flex;flex-direction:column;justify-content:center}
 #popup-closer{position:absolute;top:2px;right:2px;width:44px;height:44px;line-height:44px;font-size:30px;font-family:sans-serif;font-weight:bold;color:#333;text-align:center;border-radius:50%;z-index:5;background:rgba(255,255,255,.9);cursor:pointer;user-select:none}
 #popup-closer:hover{background:#e8e8e8;color:#000}
 #pp-lightbox{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.86);z-index:3000;display:none;align-items:center;justify-content:center}
@@ -125,7 +128,7 @@ map.on('singleclick',function(e){
  h+=ppBullets(p.info_ko)+ppBullets(p.info_en);
  h+='<div class="pp-ref">출처 Sources: '+esc(p.sources)+'</div>';
  if(gmLinks[nmEn]){
-  if(gmFramed){h+='<div class="pp-ref">전체 화면에서 열면 구글 지도 사진을 볼 수 있습니다.<br>Open the map in a new tab to see photos on Google Maps.</div><a class="pp-fullscreen" href="https://ohguitar58.github.io/exile-map/" target="_blank" rel="noopener">전체 화면으로 열기 / Open full screen</a>';}
+  if(gmFramed){h+='<div class="pp-ref pp-map-options"><span>휴대폰에서 Google 지도 링크가 열리지 않으면, 전체화면으로 보시면 Google 지도 링크를 여실 수 있습니다.<br>If the Google Maps link does not open on your phone, open the full map to use it.</span><a class="pp-fullscreen" href="https://ohguitar58.github.io/exile-map/" target="_blank" rel="noopener">전체화면으로 보기<br>View full map</a></div>';}
   else{h+='<div class="pp-ref"><a class="pp-gmap" href="'+gmLinks[nmEn]+'" target="_blank" rel="noopener">구글 지도에서 사진 보기 / Photos on Google Maps</a></div>';}
  }
  pc.innerHTML=h;pop.style.display='block';ov.setPosition(f.getGeometry().getCoordinates());pc.scrollTop=0;
