@@ -121,7 +121,7 @@ map.on('singleclick',function(e){
  var nmKo=m?m[1]:nm, nmEn=m?m[2]:'';
  var h='<div class="pp-ko">'+esc(nmKo)+'</div>';
  if(nmEn){h+='<div class="pp-en">'+esc(nmEn)+'</div>'}
- if(p.img_url){h+='<img class="pp-img" src="'+esc(p.img_url)+'" alt="'+esc(nmKo)+'"><div class="pp-cap">'+esc(p.img_caption)+'</div>'}
+ if(p.img_url){h+='<img class="pp-img" src="'+esc(p.img_url)+'" alt="'+esc(nmKo)+'"><div class="pp-cap">'+esc(p.img_caption)+'</div><div style="text-align:center"><a class="pp-fullscreen" href="'+esc(p.img_url)+'" target="_blank" rel="noopener">전체보기 / View full</a></div>'}
  h+=ppBullets(p.info_ko)+ppBullets(p.info_en);
  h+='<div class="pp-ref">출처 Sources: '+esc(p.sources)+'</div>';
  if(gmLinks[nmEn]){
